@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local, read-only analytics for OpenCode usage.">
+  <title>OpenCode Observatory</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◉</span>
+      <div>
+        <h1>OpenCode Observatory</h1>
+        <p class="tagline">local · read-only · offline</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="range-group" id="range-group" role="group" aria-label="Date range">
+        <button type="button" class="range-btn" data-range="today">Today</button>
+        <button type="button" class="range-btn" data-range="7d">7 days</button>
+        <button type="button" class="range-btn" data-range="30d">30 days</button>
+        <button type="button" class="range-btn" data-range="all">All</button>
+        <div class="custom-range">
+          <label class="sr-only" for="range-start">Custom range start</label>
+          <input type="date" id="range-start">
+          <span class="range-sep" aria-hidden="true">→</span>
+          <label class="sr-only" for="range-end">Custom range end</label>
+          <input type="date" id="range-end">
+          <button type="button" class="btn small" id="range-apply">Apply</button>
+        </div>
+      </div>
+      <button type="button" class="icon-button" id="theme-toggle" title="Toggle light/dark theme" aria-label="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Views">
+    <a href="#/overview" data-view="overview">Overview</a>
+    <a href="#/models" data-view="models">Models</a>
+    <a href="#/agents" data-view="agents">Agents</a>
+    <a href="#/sessions" data-view="sessions">Sessions</a>
+    <a href="#/projects" data-view="projects">Projects</a>
+    <a href="#/usage" data-view="usage">Usage &amp; Costs</a>
+    <a href="#/settings" data-view="settings">Settings &amp; Data</a>
+  </nav>
+
+  <main id="view" class="view" tabindex="-1">
+    <div class="loading">Loading…</div>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <strong>Read-only.</strong> The Observatory opens the OpenCode SQLite database with
+      <code>mode=ro</code> and stores structural metadata only — never prompts, message text,
+      tool payloads or credentials. No network requests are made.
+    </p>
+    <p class="muted">
+      Token totals are summed over message rows. Child-session (subagent) tokens stay in their
+      own session. Recorded cost is provider-reported; estimated cost is an API-equivalent
+      estimate, not money paid.
+    </p>
+    <p class="muted" id="footer-meta"></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
